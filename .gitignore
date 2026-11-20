@@ -1,0 +1,11 @@
+# Dependencies
+node_modules/
+
+# Environment variables and secrets
+.env
+.env.*
+
+# Design inspiration (not part of the application)
+artwork_detail_nspo.png
+gallery_inpo.png
+landing_page_inspo.png
