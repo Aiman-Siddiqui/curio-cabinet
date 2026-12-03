@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= pageTitle %></title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <%- include("partials/header") %>
+    <main>
+      <section class="hero">
+        <div class="container hero-container">
+          <div class="hero-content">
+            <p class="hero-eyebrow">Discover the extraordinary</p>
+            <h1>Art beyond the ordinary</h1>
+            <p class="hero-description">
+              Explore centuries of creativity, culture and stories through
+              timeless artwork.
+            </p>
+            <a href="/explore" class="btn-primary">Explore Collection</a>
+          </div>
+          <figure class="hero-artwork">
+            <img
+              src="/images/hero-artwork.jpg"
+              alt="Girl with a Pearl Earring by Johannes Vermeer"
+            />
+            <figcaption>
+              Girl with a Pearl Earring — Johannes Vermeer, c. 1665
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="collections">
+        <div class="container collections-container">
+          <div class="section-heading">
+            <p class="section-eyebrow">The art of discovery</p>
+            <h2>Explore our collections</h2>
+            <p class="section-description">
+              Discover different perspectives through the world of art.
+            </p>
+          </div>
+
+          <div class="collections-grid">
+            <article class="collection-card">
+              <img src="/images/landscape.jpg" alt="" />
+              <div class="card-content">
+                <h3>Landscapes</h3>
+                <p>The beauty of the natural world.</p>
+                <a href="/explore?category=landscape">Explore &rarr;</a>
+              </div>
+            </article>
+            <article class="collection-card">
+              <img src="/images/portrait.jpg" alt="" />
+              <div class="card-content">
+                <h3>Portraits</h3>
+                <p>Faces and stories across time.</p>
+                <a href="/explore?category=portrait">Explore &rarr;</a>
+              </div>
+            </article>
+            <article class="collection-card">
+              <img src="/images/still-life.jpg" alt="" />
+              <div class="card-content">
+                <h3>Still Life</h3>
+                <p>Extraordinary beauty in everyday objects.</p>
+                <a href="/explore?category=still-life">Explore &rarr;</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+    <%- include("partials/footer") %>
+  </body>
+</html>
