@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= pageTitle %></title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+  <body>
+    <%- include("partials/header") %>
+    <main class="container explore-page">
+        <section class="explore-intro">
+    <p class="section-eyebrow">The Digital Museum</p>
+    <h1>Explore the Collection</h1>
+    <p>Discover extraordinary works from across centuries and cultures.</p>
+  </section>
+ <section class="explore-controls">
+   <form action="/explore" method="GET" class="artwork-search">
+    <div class="search-input-wrapper">
+      <i data-lucide="search" aria-hidden="ture"></i> <input type="search" name="q" placeholder="Search artworks, artists, subjects..." aria-label="Search">
+    </div>
+    <button type="submit">Search</button>
+  </form>
+ </section>
+      <section class="artwork-grid">
+        <% artworks.forEach(artwork => { %>
+          <article class="artwork-card">
+            <div class="artwork-image">
+              <img
+  src="<%= artwork.imageUrl %>"
+  alt="<%= artwork.altText %>"
+  referrerpolicy="no-referrer"
+  loading="lazy"
+/>
+            </div>
+            <div class="artwork-info">
+              <h2><%= artwork.title %></h2>
+              <p><%= artwork.artist %></p>
+              <p><%= artwork.date %></p>
+              <p><%= artwork.origin %></p>
+            </div>
+          </article>
+        <% }) %>
+      </section>
+    </main>
+    <%- include("partials/footer") %>
+    <script>
+  lucide.createIcons();
+</script>
+  </body>
+</html>
