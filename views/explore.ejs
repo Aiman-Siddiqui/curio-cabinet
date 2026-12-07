@@ -18,12 +18,45 @@
  <section class="explore-controls">
    <form action="/explore" method="GET" class="artwork-search">
     <div class="search-input-wrapper">
-      <i data-lucide="search" aria-hidden="ture"></i> <input type="search" name="q" placeholder="Search artworks, artists, subjects..." aria-label="Search">
+      <i data-lucide="search" aria-hidden="true"></i> <input type="search" name="q" value="<%= searchTerm %>" placeholder="Search artworks, artists, subjects..." aria-label="Search">
     </div>
+    <input type="hidden" name="category" value="<%= category %>">
     <button type="submit">Search</button>
   </form>
+ <nav class="artwork-categories" aria-label="Artwork categories">
+
+  <a href="/explore?category=all&q=<%= encodeURIComponent(searchTerm) %>"
+     class="category-link <%= category === 'all' ? 'active' : '' %>">
+    All Artworks
+  </a>
+
+  <a href="/explore?category=landscape&q=<%= encodeURIComponent(searchTerm) %>"
+     class="category-link <%= category === 'landscape' ? 'active' : '' %>">
+    Landscapes
+  </a>
+
+  <a href="/explore?category=portrait&q=<%= encodeURIComponent(searchTerm) %>"
+     class="category-link <%= category === 'portrait' ? 'active' : '' %>">
+    Portraits
+  </a>
+
+  <a href="/explore?category=still-life&q=<%= encodeURIComponent(searchTerm) %>"
+     class="category-link <%= category === 'still-life' ? 'active' : '' %>">
+    Still Life
+  </a>
+
+</nav>
  </section>
-      <section class="artwork-grid">
+ <% if(artworks.length === 0) { %>
+  <section class="empty-state">
+    <i data-lucide="image-off" aria-hidden="true"></i>
+    <h2>No artworks found</h2>
+    <p>Try a different search term or explore another category.</p>
+    <a href="/explore" class="btn-primary">Clear Filters</a>
+  </section>
+ <% } else { %>
+  <p class="results-count">Showing <%= pagination.offset +1 %>-<%= pagination.offset + artworks.length %> of <%= pagination.total.toLocaleString("en-US") %> artworks </p>
+  <section class="artwork-grid">
         <% artworks.forEach(artwork => { %>
           <article class="artwork-card">
             <div class="artwork-image">
@@ -40,9 +73,53 @@
               <p><%= artwork.date %></p>
               <p><%= artwork.origin %></p>
             </div>
-          </article>
-        <% }) %>
+                  </article>
+        <% }); %>
       </section>
+      <nav class="pagination" aria-label="Pagination">
+
+  <% if (pagination.current_page > 1) { %>
+    <a href="/explore?category=<%= encodeURIComponent(category) %>&q=<%= encodeURIComponent(searchTerm) %>&page=<%= pagination.current_page - 1 %>"
+       class="previous-link">
+      &lsaquo; Previous
+    </a>
+  <% } %>
+
+  <% pageNumbers.forEach(pageNumber => { %>
+
+    <% if (pageNumber === "...") { %>
+
+      <span class="pagination-ellipsis">...</span>
+
+    <% } else if (pageNumber === pagination.current_page) { %>
+
+      <span class="pagination-current" aria-current="page">
+        <%= pageNumber %>
+      </span>
+
+    <% } else { %>
+
+      <a href="/explore?category=<%= encodeURIComponent(category) %>&q=<%= encodeURIComponent(searchTerm) %>&page=<%= pageNumber %>"
+         class="pagination-link">
+        <%= pageNumber %>
+      </a>
+
+    <% } %>
+
+  <% }); %>
+
+  <% if (pagination.current_page < accessibleTotalPages) { %>
+    <a href="/explore?category=<%= encodeURIComponent(category) %>&q=<%= encodeURIComponent(searchTerm) %>&page=<%= pagination.current_page + 1 %>"
+       class="next-link">
+      Next &rsaquo;
+    </a>
+  <% } %>
+
+</nav>
+<% if(pagination.total_pages > accessibleTotalPages) { %>
+  <p class="pagination-note">Browsing is limited to the first 1,000 results. Refine your search to discover more artworks.</p>
+<% } %>
+ <% } %>
     </main>
     <%- include("partials/footer") %>
     <script>
