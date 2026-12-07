@@ -6,6 +6,13 @@ and curate artworks from the Art Institute of Chicago's public collection.
 Curio Cabinet combines a museum-inspired interface with server-side
 rendering, REST API integration, and persistent client-side storage.
 
+## Live Demo
+
+[Explore Curio Cabinet](https://curio-cabinet.onrender.com/)
+
+Note: The application is hosted on Render's free tier.
+The initial load may take up to a minute after inactivity.
+
 ## Features
 
 - Search artworks by title, artist, and subject
