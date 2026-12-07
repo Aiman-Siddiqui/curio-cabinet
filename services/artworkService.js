@@ -48,7 +48,7 @@ export async function getArtworks(searchTerm = "", category = "all", page = 1) {
   }
 
   const requestParams = {
-    limit: 20,
+    limit: PAGE_SIZE,
     page: page,
     fields:
       "id,title,image_id,artist_title,date_display,place_of_origin,thumbnail,artwork_type_title,is_public_domain,category_titles,classification_titles,subject_titles",
@@ -106,5 +106,50 @@ export async function getArtworks(searchTerm = "", category = "all", page = 1) {
   return {
     artworks: mappedArtworks,
     pagination: result.pagination,
+  };
+}
+
+export async function getArtworkById(id) {
+  const baseUrl = `https://api.artic.edu/api/v1/artworks/${id}`;
+
+  const params = new URLSearchParams({
+    fields:
+      "id,title,artist_display,date_display,place_of_origin,short_description,medium_display,dimensions,credit_line,artwork_type_title,style_title,thumbnail,is_public_domain,image_id",
+  });
+
+  const url = `${baseUrl}?${params.toString()}`;
+
+  const response = await fetch(url);
+
+  if (response.status === 404) {
+    return null;
+  }
+
+  if (!response.ok) {
+    throw new Error(`Art Institute API failed: ${response.status}`);
+  }
+
+  const result = await response.json();
+  const artwork = result.data;
+  const iiifUrl = result.config.iiif_url;
+
+  return {
+    id: artwork.id,
+    title: artwork.title ?? "Untitled",
+    artist: artwork.artist_display ?? "Unknown artist",
+    date: artwork.date_display ?? "Unknown date",
+    origin: artwork.place_of_origin ?? "Unknown origin",
+    description: artwork.short_description ?? "No description available.",
+    medium: artwork.medium_display ?? "Unknown medium",
+    dimensions: artwork.dimensions ?? "Not available",
+    creditLine: artwork.credit_line ?? "Not available",
+    type: artwork.artwork_type_title ?? "Unknown type",
+    style: artwork.style_title ?? "Unknown style",
+    altText: artwork.thumbnail?.alt_text ?? artwork.title ?? "Artwork",
+    isPublicDomain: artwork.is_public_domain === true,
+    imageUrl:
+      artwork.image_id && artwork.is_public_domain === true
+        ? buildImageUrl(iiifUrl, artwork.image_id)
+        : null,
   };
 }

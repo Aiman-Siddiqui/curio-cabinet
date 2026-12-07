@@ -59,6 +59,8 @@
   <section class="artwork-grid">
         <% artworks.forEach(artwork => { %>
           <article class="artwork-card">
+            <a class="artwork-card-link"
+   href="/explore/<%= artwork.id %>?category=<%= encodeURIComponent(category) %>&q=<%= encodeURIComponent(searchTerm) %>&page=<%= pagination.current_page %>">
             <div class="artwork-image">
               <img
   src="<%= artwork.imageUrl %>"
@@ -73,6 +75,7 @@
               <p><%= artwork.date %></p>
               <p><%= artwork.origin %></p>
             </div>
+          </a>
                   </article>
         <% }); %>
       </section>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= pageTitle %></title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <%- include("partials/header") %>
+
+  <main class="container artwork-details-page">
+
+    <a href="<%= backUrl %>" class="back-link">
+  <i data-lucide="arrow-left" aria-hidden="true"></i>
+  <%= backLabel %>
+</a>
+
+    <section class="artwork-details">
+
+      <div class="detail-image">
+        <% if (artwork.imageUrl) { %>
+          <img
+            src="<%= artwork.imageUrl %>"
+            alt="<%= artwork.altText %>"
+            referrerpolicy="no-referrer"
+          >
+        <% } else { %>
+          <p>Image unavailable</p>
+        <% } %>
+
+        <button
+  type="button"
+  class="favorite-btn"
+  id="favorite-btn"
+  data-artwork="<%= JSON.stringify(artwork) %>"
+  aria-pressed="false"
+>
+  <i data-lucide="heart" aria-hidden="true"></i>
+  <span>Save to Favorites</span>
+</button>
+      </div>
+
+      <div class="detail-content">
+        <p class="section-eyebrow">The Digital Museum</p>
+
+        <h1><%= artwork.title %></h1>
+
+        <p class="detail-artist"><%= artwork.artist %></p>
+
+        <p class="detail-meta">
+          <%= artwork.date %> · <%= artwork.origin %>
+        </p>
+
+        <section class="detail-description">
+          <h2>About the Artwork</h2>
+          <p><%= artwork.description %></p>
+        </section>
+
+        <section class="detail-information">
+          <h2>Artwork Details</h2>
+
+          <dl>
+            <dt>Medium</dt>
+            <dd><%= artwork.medium %></dd>
+
+            <dt>Dimensions</dt>
+            <dd><%= artwork.dimensions %></dd>
+
+            <dt>Type</dt>
+            <dd><%= artwork.type %></dd>
+
+            <dt>Style</dt>
+            <dd><%= artwork.style %></dd>
+
+            <dt>Credit</dt>
+            <dd><%= artwork.creditLine %></dd>
+          </dl>
+        </section>
+
+        <p class="detail-source">
+          Artwork information provided by the Art Institute of Chicago.
+        </p>
+      </div>
+
+    </section>
+  </main>
+
+  <%- include("partials/footer") %>
+
+  <script>lucide.createIcons();</script>
+  <script src="/js/favorites.js"></script>
+</body>
+</html>

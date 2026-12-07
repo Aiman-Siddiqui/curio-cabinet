@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= pageTitle %></title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+
+  <body>
+    <%- include("partials/header") %>
+
+    <main class="container explore-page">
+      <section class="explore-intro">
+        <p class="section-eyebrow">Your Personal Collection</p>
+        <h1>My Favorites</h1>
+        <p>A curated collection of artworks that inspire you.</p>
+      </section>
+
+      <p class="results-count" id="favorites-count"></p>
+
+      <section class="artwork-grid" id="favorites-grid"></section>
+
+      <section class="empty-state" id="favorites-empty" hidden>
+        <i data-lucide="heart" aria-hidden="true"></i>
+        <h2>Your collection awaits</h2>
+        <p>Save your favorite artworks to build your personal collection.</p>
+        <a href="/explore" class="btn-primary">Explore Collection</a>
+      </section>
+    </main>
+
+    <%- include("partials/footer") %>
+
+    <script src="/js/favorites.js"></script>
+    <script>
+      lucide.createIcons();
+    </script>
+  </body>
+</html>
